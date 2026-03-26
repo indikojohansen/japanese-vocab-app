@@ -196,6 +196,13 @@ export default function HomeScreen() {
         </View>
       </View>
 
+      <Pressable
+        style={styles.reviewButton}
+        onPress={() => router.push("/review")}
+      >
+        <Text style={styles.reviewButtonText}>Review ({index.length} words)</Text>
+      </Pressable>
+
       {lastSyncedAt && (
         <Text style={styles.syncInfo}>
           {isSyncing
@@ -297,4 +304,17 @@ const styles = StyleSheet.create({
   },
   cardReading: { fontSize: 14, color: "#64748b", marginBottom: 2 },
   cardMeaning: { fontSize: 13, color: "#475569" },
+  reviewButton: {
+    backgroundColor: "#1e293b",
+    marginHorizontal: 16,
+    marginTop: 10,
+    paddingVertical: 14,
+    borderRadius: 10,
+    alignItems: "center",
+  },
+  reviewButtonText: {
+    color: "#ffffff",
+    fontSize: 16,
+    fontWeight: "600",
+  },
 });

@@ -19,3 +19,11 @@ export interface VaultIndexEntry {
   meaning: string;
   createdAt: string;
 }
+
+export interface WordReviewData {
+  strength: number;
+  lastReviewed: string;
+  reviewCount: number;
+}
+
+export type ReviewStore = Record<string, WordReviewData>;

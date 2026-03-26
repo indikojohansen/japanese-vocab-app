@@ -17,6 +17,7 @@ export default function RootLayout() {
       >
         <Stack.Screen name="index" options={{ title: "語彙ボールト" }} />
         <Stack.Screen name="word/[id]" options={{ title: "" }} />
+        <Stack.Screen name="review" options={{ title: "Review", headerBackTitle: "Home" }} />
       </Stack>
     </VaultProvider>
   );
