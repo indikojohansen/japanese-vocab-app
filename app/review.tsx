@@ -18,6 +18,7 @@ export default function ReviewScreen() {
   const router = useRouter();
 
   const [queue, setQueue] = useState<VaultIndexEntry[]>([]);
+  const [reviewData, setReviewData] = useState<ReviewStore>({});
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(true);
   const [knownCount, setKnownCount] = useState(0);
@@ -26,8 +27,9 @@ export default function ReviewScreen() {
 
   useEffect(() => {
     (async () => {
-      const reviewData = await readReviewData();
-      const q = buildReviewQueue(index, reviewData);
+      const data = await readReviewData();
+      setReviewData(data);
+      const q = buildReviewQueue(index, data);
       setQueue(q);
       setLoading(false);
     })();
@@ -45,7 +47,8 @@ export default function ReviewScreen() {
         setUnknownCount((c) => c + 1);
       }
 
-      await recordReview(word.id, known);
+      const updatedData = await recordReview(word.id, known);
+      setReviewData(updatedData);
       setCurrentIndex((i) => i + 1);
       setCardKey((k) => k + 1);
     },
@@ -131,6 +134,7 @@ export default function ReviewScreen() {
           getFullEntry={getEntry}
           onSwipe={handleSwipe}
           allWordIds={allWordIds}
+          strength={reviewData[currentWord.id]?.strength ?? 0}
         />
       </View>
 

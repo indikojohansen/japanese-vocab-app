@@ -19,9 +19,10 @@ interface Props {
   getFullEntry: (id: string) => WordEntry | null;
   onSwipe: (direction: "left" | "right") => void;
   allWordIds: string[];
+  strength: number;
 }
 
-export function SwipeCard({ entry, getFullEntry, onSwipe, allWordIds }: Props) {
+export function SwipeCard({ entry, getFullEntry, onSwipe, allWordIds, strength }: Props) {
   const panX = useRef(new Animated.Value(0)).current;
   const [flipped, setFlipped] = useState(false);
   const flipAnim = useRef(new Animated.Value(0)).current;
@@ -181,6 +182,17 @@ export function SwipeCard({ entry, getFullEntry, onSwipe, allWordIds }: Props) {
               <Text style={styles.translation}>{fullEntry.example.en}</Text>
             </View>
           )}
+          <View style={styles.strengthBadge}>
+            <Text style={styles.strengthLabel}>Strength</Text>
+            <Text
+              style={[
+                styles.strengthValue,
+                { color: strength > 0 ? "#22c55e" : strength < 0 ? "#ef4444" : "#94a3b8" },
+              ]}
+            >
+              {strength > 0 ? `+${strength}` : strength}
+            </Text>
+          </View>
         </Pressable>
       </Animated.View>
     </Animated.View>
@@ -285,5 +297,25 @@ const styles = StyleSheet.create({
     color: "#64748b",
     marginTop: 8,
     lineHeight: 20,
+  },
+  strengthBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    marginTop: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    backgroundColor: "#f8fafc",
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: "#e2e8f0",
+  },
+  strengthLabel: {
+    fontSize: 12,
+    color: "#94a3b8",
+  },
+  strengthValue: {
+    fontSize: 16,
+    fontWeight: "bold",
   },
 });
